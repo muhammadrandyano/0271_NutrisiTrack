@@ -85,20 +85,130 @@ Dokumen SRS dirancang mencakup:
 8.  **Appendix B: Analysis Models** — Use Case Diagram, Flow Diagram, ERD, RAT, dan Arsitektur.
 9.  **Appendix C: Issues List** — Catatan isu dan keputusan pengembangan.
 
+Berikut salinan yang sudah dirapikan dari dokumen **Progress Pengembangan** Anda:
+
+---
+
+## Progress Pengembangan
+
+### 1. Penyusunan Software Requirements Specification (SRS)
+
+**Periode:** Tahap perencanaan
+**Status:** In Progress
+
+Pada tahap ini dilakukan analisis kebutuhan dan penyusunan dokumen Software Requirements Specification (SRS) sebagai dasar perancangan dan pengembangan aplikasi NutriTrack.
+
+Ruang lingkup kebutuhan yang direncanakan meliputi:
+
+1. Identifikasi tujuan dan ruang lingkup aplikasi pemantauan kalori, nutrisi, dan hidrasi.
+2. Identifikasi jenis pengguna serta kebutuhan autentikasi.
+3. Analisis kebutuhan profil pengguna dan perhitungan BMR untuk menentukan target kalori.
+4. Analisis kebutuhan pencarian makanan melalui CalorieNinjas API.
+5. Analisis kebutuhan pengelolaan makanan kustom.
+6. Analisis kebutuhan pencatatan makanan, hidrasi harian, dashboard, dan riwayat aktivitas.
+
+**Hasil:** Kebutuhan utama aplikasi telah dirumuskan sebagai acuan pengembangan. Penyelesaian dokumen SRS secara keseluruhan masih perlu dituntaskan dan diverifikasi.
+
+---
+
+### 2. Implementasi Autentikasi dan Sinkronisasi Pengguna
+
+**Periode:** Hingga 24 Desember 2026
+**Status:** Pengujian berhasil; finalisasi konfigurasi masih diperlukan
+
+Tahap ini berfokus pada pengujian proses autentikasi pengguna dan sinkronisasi identitas akun dengan layanan penyimpanan aplikasi.
+
+**Aktivitas yang Dilakukan:**
+
+1. Mengintegrasikan proses login menggunakan Firebase Authentication.
+2. Menguji proses login menggunakan akun pengguna.
+3. Menguji sinkronisasi data pengguna setelah proses autentikasi.
+4. Memeriksa penggunaan identitas pengguna dalam alur penyimpanan dan pengambilan data aplikasi.
+
+**Hasil Pengembangan:**
+
+Proses login Firebase dan sinkronisasi pengguna telah berhasil diuji. Sebelum finalisasi, konfigurasi `USE_DEV_BYPASS` masih perlu dinonaktifkan dan alur aplikasi perlu diverifikasi menggunakan UID Firebase asli agar pengujian tidak bergantung pada mode pengembangan.
+
+---
+
+### 3. Implementasi Pencatatan Makanan dan Penyimpanan Data
+
+**Periode:** Hingga 24 Desember 2026
+**Status:** Pengujian berhasil
+
+Tahap ini berfokus pada proses penambahan makanan serta penyimpanan data makanan ke layanan database yang digunakan aplikasi.
+
+**Aktivitas yang Dilakukan:**
+
+1. Menguji proses penambahan makanan melalui aplikasi.
+2. Menguji penyimpanan data makanan ke Firebase Firestore.
+3. Memeriksa hasil penyimpanan agar data yang ditambahkan dapat digunakan dalam alur pencatatan makanan.
+4. Memastikan data makanan kustom tidak ikut terhapus ketika riwayat makanan pengguna dihapus.
+
+**Hasil Pengembangan:**
+
+Proses penambahan makanan dan penyimpanan data ke Firestore berhasil diuji. Data `custom_food` juga dipastikan tetap tersimpan setelah proses penghapusan riwayat makanan pengguna.
+
+---
+
+### 4. Implementasi Pengelolaan Riwayat Makanan
+
+**Periode:** Hingga 24 Desember 2026
+**Status:** Pengujian berhasil
+
+Tahap ini berfokus pada pengelolaan catatan makanan harian pengguna, terutama proses penambahan dan penghapusan riwayat.
+
+**Aktivitas yang Dilakukan:**
+
+1. Menguji penambahan makanan ke dalam catatan atau riwayat harian.
+2. Menguji proses penghapusan riwayat makanan.
+3. Memeriksa agar penghapusan riwayat pengguna tidak menghapus data makanan kustom.
+4. Menguji pemuatan ulang ringkasan setelah perubahan data dilakukan.
+
+**Hasil Pengembangan:**
+
+Penambahan dan penghapusan riwayat makanan berhasil diuji. Ringkasan aplikasi juga berhasil diperbarui setelah perubahan data. Data `custom_food` tetap tersimpan dan tidak terpengaruh oleh penghapusan riwayat.
+
+---
+
+### 5. Pengujian Integrasi dan Validasi Data
+
+**Periode:** 24 Desember 2026
+**Status:** Pengujian dasar berhasil; validasi akhir masih diperlukan
+
+Tahap ini berfokus pada pemeriksaan alur integrasi autentikasi, penyimpanan makanan, riwayat, dan ringkasan aplikasi.
+
+**Aktivitas yang Dilakukan:**
+
+1. Menguji login menggunakan Firebase Authentication.
+2. Memeriksa sinkronisasi data pengguna.
+3. Menguji penambahan makanan dan penyimpanan ke Firestore.
+4. Menguji pencatatan serta penghapusan riwayat makanan.
+5. Memeriksa pembaruan ringkasan setelah data berubah.
+6. Memastikan data `custom_food` tetap tersedia setelah penghapusan riwayat.
+
+**Hasil Pengembangan:**
+
+Pengujian alur utama tersebut berhasil dilakukan. Pekerjaan lanjutan adalah menonaktifkan `USE_DEV_BYPASS`, menggunakan UID Firebase asli, dan mengulangi pengujian untuk memvalidasi alur autentikasi serta kepemilikan data dalam konfigurasi final.
+
+---
+
 ### Ringkasan Progress
 
-| Pertemuan | Kegiatan | Status |
-| :--- | :--- | :--- |
-| 9 | Analisis kebutuhan dan penyusunan SRS | In Progress |
-| 10 | Perancangan sistem dan struktur data (Cloud & API) | Not Started |
-| 11 | Perancangan UI/UX aplikasi | Not Started |
-| 12 | Pengembangan integrasi REST API (CalorieNinjas) | Not Started |
-| 13 | Implementasi autentikasi dan fitur utama (Admin & User) | Not Started |
-| 14 | Integrasi aplikasi dengan Firebase Firestore | Not Started |
-| 15 | Pengujian dan perbaikan aplikasi | Not Started |
-| 16 | Finalisasi, Deployment (Build APK), dan presentasi | Not Started |
+| No. | Tahapan Pengembangan | Periode | Status |
+| :--- | :--- | :--- | :--- |
+| 1 | Analisis kebutuhan dan penyusunan SRS | Tahap perencanaan | In Progress |
+| 2 | Implementasi autentikasi dan sinkronisasi pengguna | Hingga 24 Desember 2026 | Pengujian berhasil |
+| 3 | Implementasi pencatatan makanan dan penyimpanan data | Hingga 24 Desember 2026 | Pengujian berhasil |
+| 4 | Implementasi pengelolaan riwayat makanan | Hingga 24 Desember 2026 | Pengujian berhasil |
+| 5 | Pengujian integrasi dan validasi data | 24 Desember 2026 | Validasi akhir diperlukan |
+| 6 | Finalisasi konfigurasi dan pengujian menyeluruh | Tahap berikutnya | In Progress |
 
-*Status progress akan diperbarui sesuai dengan perkembangan pengerjaan setiap pertemuan.*
+*Status akan diperbarui berdasarkan implementasi dan hasil pengujian pada repository NutriTrack.*
+
+---
+
+Dokumen di atas sudah disalin ulang dengan format yang konsisten dan rapi. Jika Anda ingin versi dalam format lain (misalnya tabel Markdown terpisah, HTML, atau siap tempel ke Word/Notion), beri tahu saya.
 
 ## Dokumentasi
 
