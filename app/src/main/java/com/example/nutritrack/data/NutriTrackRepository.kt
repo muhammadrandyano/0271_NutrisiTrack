@@ -27,9 +27,11 @@ class NutriTrackRepository(
         val nama = auth.currentUser?.displayName
             ?: email.substringBefore("@")
 
-        val res = api.syncUser(UserSyncRequest(namaLengkap = nama))
+        val res = api.syncUser(
+            UserSyncRequest(namaLengkap = nama)
+        )
 
-        if (res.success == false || res.status == "error") {
+        if (res.success == false) {
             error(res.message ?: "Gagal sinkronisasi user")
         }
 
@@ -41,14 +43,19 @@ class NutriTrackRepository(
         password: String,
         namaLengkap: String
     ): Result<UserData?> = runCatching {
-        auth.createUserWithEmailAndPassword(email.trim(), password).await()
+        auth.createUserWithEmailAndPassword(
+            email.trim(),
+            password
+        ).await()
 
-        val nama = namaLengkap.trim()
+        val bersihNama = namaLengkap.trim()
             .ifBlank { email.substringBefore("@") }
 
-        val res = api.syncUser(UserSyncRequest(namaLengkap = nama))
+        val res = api.syncUser(
+            UserSyncRequest(namaLengkap = bersihNama)
+        )
 
-        if (res.success == false || res.status == "error") {
+        if (res.success == false) {
             error(res.message ?: "Gagal sinkronisasi user baru")
         }
 
@@ -61,9 +68,11 @@ class NutriTrackRepository(
         val nama = user.displayName
             ?: user.email?.substringBefore("@")
 
-        val res = api.syncUser(UserSyncRequest(namaLengkap = nama))
+        val res = api.syncUser(
+            UserSyncRequest(namaLengkap = nama)
+        )
 
-        if (res.success == false || res.status == "error") {
+        if (res.success == false) {
             error(res.message ?: "Gagal sinkronisasi user")
         }
 
@@ -77,7 +86,7 @@ class NutriTrackRepository(
     suspend fun getMakanan(): Result<List<MakananItem>> = runCatching {
         val res = api.getMakanan()
 
-        if (res.success == false || res.status == "error") {
+        if (res.success == false) {
             error(res.message ?: "Gagal memuat makanan")
         }
 
@@ -89,14 +98,13 @@ class NutriTrackRepository(
     ): Result<MakananItem?> = runCatching {
         val res = api.createMakanan(request)
 
-        if (res.success == false || res.status == "error") {
+        if (res.success == false) {
             error(res.message ?: "Gagal menambah makanan")
         }
 
         res.data
     }
 
-    // UPDATE MAKANAN
     suspend fun updateMakanan(
         id: String,
         request: MakananRequest
@@ -108,7 +116,9 @@ class NutriTrackRepository(
         }
     }
 
-    suspend fun hapusMakanan(id: String): Result<Unit> = runCatching {
+    suspend fun hapusMakanan(
+        id: String
+    ): Result<Unit> = runCatching {
         val res = api.deleteMakanan(id)
 
         if (res.success == false || res.status == "error") {
@@ -121,7 +131,7 @@ class NutriTrackRepository(
     ): Result<RiwayatResponse> = runCatching {
         val res = api.getRiwayat(tanggal)
 
-        if (res.success == false || res.status == "error") {
+        if (res.success == false) {
             error(res.message ?: "Gagal memuat riwayat")
         }
 
@@ -138,7 +148,9 @@ class NutriTrackRepository(
         }
     }
 
-    suspend fun hapusRiwayat(id: String): Result<Unit> = runCatching {
+    suspend fun hapusRiwayat(
+        id: String
+    ): Result<Unit> = runCatching {
         val res = api.deleteRiwayat(id)
 
         if (res.success == false || res.status == "error") {
