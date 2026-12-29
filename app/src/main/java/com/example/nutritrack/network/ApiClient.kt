@@ -14,10 +14,9 @@ import java.util.concurrent.TimeUnit
 
 object ApiClient {
 
-    // IP laptop dan prefix route backend Express
-    private const val BASE_URL = "http://192.168.18.11:3000/api/"
-    private val authInterceptor = Interceptor { chain ->
+    private const val BASE_URL = "http://192.168.18.71:3000/api/"
 
+    private val authInterceptor = Interceptor { chain ->
         val originalRequest = chain.request()
         val currentUser = FirebaseAuth.getInstance().currentUser
 
