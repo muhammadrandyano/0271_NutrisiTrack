@@ -219,3 +219,37 @@ Dokumentasi project NutriTrack akan mencakup dokumen Software Requirements Speci
 **Project Status: In Progress**
 
 Pengembangan NutriTrack dilakukan secara bertahap sesuai dengan pedoman Project Akhir PAM 2026. Setiap perkembangan akan dicatat melalui commit dan pembaruan README pada repository GitHub.
+
+## Riwayat Commit (30 Commits)
+
+1. docs: add README.md
+2. docs: add root README.md
+3. feat: tambah izin internet dan konfigurasi MainActivity di manifest
+4. tambah komponen AuthScreen dengan form login dan registrasi
+5. tambah komponen MakananTabContent dengan daftar makanan, aksi catat, dan hapus
+6. tambah dialog TambahMakananDialog dan CatatRiwayatDialog untuk input makanan dan riwayat konsumsi
+7. tambah komponen RiwayatTabContent dengan filter tanggal, ringkasan gizi, dan daftar riwayat konsumsi
+8. tambah palet warna Material 3 (Purple, PurpleGrey, Pink) untuk tema NutriTrack
+9. tambah NutriTrackTheme dengan dukungan mode gelap dan dynamic color Android 12+
+10. tambah definisi tipografi Material 3 (bodyLarge) untuk tema NutriTrack
+11. tambah MainActivity dengan alur autentikasi, navigasi tab Makanan/Riwayat, dan dialog tambah/catat
+12. tambah ExampleInstrumentedTest untuk memverifikasi package name aplikasi
+13. tambah ExampleUnitTest untuk verifikasi operasi penjumlahan sederhana
+14. atur konfigurasi plugin root (Android, Kotlin Compose, Google Services) di build.gradle.kts
+15. atur konfigurasi modul app dengan compileSdk 37, minSdk 24, dan dependensi Compose, Firebase, Retrofit, serta Coroutines
+16. tambah NutriTrackRepository dengan autentikasi Firebase dan operasi CRUD makanan/riwayat
+17. tambah ApiClient dengan Retrofit, OkHttp, interceptor token Firebase, dan logging
+18. tambah interface NutriTrackApiService dengan endpoint auth/sync, CRUD makanan, dan riwayat
+19. tambah model data API (ApiResponse, UserData, MakananItem, RiwayatItem, RingkasanGizi) dengan anotasi SerializedName
+20. tambah konfigurasi build settings.gradle.kts dan project repositories
+21. tambah gradle wrapper dan skrip gradlew untuk build automation
+22. tambah file properti gradle dan gitignore project
+23. tambah konfigurasi firebase google-services.json
+24. tambah file resource drawable, mipmap, dan values aplikasi
+25. tambah aturan keep rules untuk R8 dan ProGuard
+26. tambah dan perbarui implementasi ApiClient dengan autentikasi token
+27. tambah dan perbarui endpoint NutriTrackApiService
+28. perbarui NutriTrackRepository dengan penanganan tipe ID string
+29. perbarui komponen UI MakananTabContent dan Dialogs
+30. perbarui MainActivity dan dokumentasi 30 commit dalam README.md
+

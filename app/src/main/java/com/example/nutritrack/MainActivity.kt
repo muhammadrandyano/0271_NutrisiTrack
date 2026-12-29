@@ -1,3 +1,4 @@
+
 package com.example.nutritrack
 
 import android.os.Bundle
@@ -61,6 +62,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
         setContent {
             NutriTrackTheme {
                 NutriTrackApp()
@@ -76,20 +78,35 @@ fun NutriTrackApp() {
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
 
-    var isLoggedIn by remember { mutableStateOf(FirebaseAuth.getInstance().currentUser != null) }
+    var isLoggedIn by remember {
+        mutableStateOf(FirebaseAuth.getInstance().currentUser != null)
+    }
+
     var selectedTab by remember { mutableIntStateOf(0) }
     var isLoading by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
-    var makananList by remember { mutableStateOf<List<MakananItem>>(emptyList()) }
-    var riwayatList by remember { mutableStateOf<List<RiwayatItem>>(emptyList()) }
-    var ringkasan by remember { mutableStateOf<RingkasanGizi?>(null) }
+    var makananList by remember {
+        mutableStateOf<List<MakananItem>>(emptyList())
+    }
+
+    var riwayatList by remember {
+        mutableStateOf<List<RiwayatItem>>(emptyList())
+    }
+
+    var ringkasan by remember {
+        mutableStateOf<RingkasanGizi?>(null)
+    }
+
     var tanggalFilter by remember {
-        mutableStateOf(SimpleDateFormat("yyyy-MM-DD".replace("DD", "dd"), Locale.getDefault()).format(Date()))
+        mutableStateOf(
+            SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
+        )
     }
 
     var showAddMakananDialog by remember { mutableStateOf(false) }
     var makananUntukDicatat by remember { mutableStateOf<MakananItem?>(null) }
+    var makananUntukDiedit by remember { mutableStateOf<MakananItem?>(null) }
 
     fun showToast(msg: String) {
         scope.launch {
@@ -110,14 +127,18 @@ fun NutriTrackApp() {
 
             repo.getMakanan()
                 .onSuccess { makananList = it }
-                .onFailure { errorMessage = "Makanan error: ${it.localizedMessage}" }
+                .onFailure {
+                    errorMessage = "Makanan error: ${it.localizedMessage}"
+                }
 
             repo.getRiwayat(tanggalFilter.ifBlank { null })
                 .onSuccess { res ->
                     riwayatList = res.data.orEmpty()
                     ringkasan = res.ringkasan
                 }
-                .onFailure { errorMessage = "Riwayat error: ${it.localizedMessage}" }
+                .onFailure {
+                    errorMessage = "Riwayat error: ${it.localizedMessage}"
+                }
 
             isLoading = false
         }
@@ -137,9 +158,13 @@ fun NutriTrackApp() {
                 scope.launch {
                     isLoading = true
                     errorMessage = null
+
                     repo.login(email, pass)
                         .onSuccess { isLoggedIn = true }
-                        .onFailure { errorMessage = it.localizedMessage ?: "Login gagal" }
+                        .onFailure {
+                            errorMessage = it.localizedMessage ?: "Login gagal"
+                        }
+
                     isLoading = false
                 }
             },
@@ -147,9 +172,13 @@ fun NutriTrackApp() {
                 scope.launch {
                     isLoading = true
                     errorMessage = null
+
                     repo.register(email, pass, nama)
                         .onSuccess { isLoggedIn = true }
-                        .onFailure { errorMessage = it.localizedMessage ?: "Register gagal" }
+                        .onFailure {
+                            errorMessage = it.localizedMessage ?: "Register gagal"
+                        }
+
                     isLoading = false
                 }
             }
@@ -159,7 +188,9 @@ fun NutriTrackApp() {
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+        snackbarHost = {
+            SnackbarHost(hostState = snackbarHostState)
+        },
         topBar = {
             TopAppBar(
                 title = {
@@ -176,8 +207,12 @@ fun NutriTrackApp() {
                         onClick = { muatSemuaData(syncUserFirst = true) },
                         enabled = !isLoading
                     ) {
-                        Icon(Icons.Default.Refresh, contentDescription = "Refresh & Sync")
+                        Icon(
+                            Icons.Default.Refresh,
+                            contentDescription = "Refresh & Sync"
+                        )
                     }
+
                     IconButton(
                         onClick = {
                             repo.logout()
@@ -188,7 +223,10 @@ fun NutriTrackApp() {
                             ringkasan = null
                         }
                     ) {
-                        Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = "Keluar")
+                        Icon(
+                            Icons.AutoMirrored.Filled.Logout,
+                            contentDescription = "Keluar"
+                        )
                     }
                 }
             )
@@ -201,24 +239,40 @@ fun NutriTrackApp() {
                         selectedTab = 0
                         muatSemuaData()
                     },
-                    icon = { Icon(Icons.Default.Restaurant, contentDescription = "Makanan") },
+                    icon = {
+                        Icon(
+                            Icons.Default.Restaurant,
+                            contentDescription = "Makanan"
+                        )
+                    },
                     label = { Text("Makanan") }
                 )
+
                 NavigationBarItem(
                     selected = selectedTab == 1,
                     onClick = {
                         selectedTab = 1
                         muatSemuaData()
                     },
-                    icon = { Icon(Icons.Default.History, contentDescription = "Riwayat") },
+                    icon = {
+                        Icon(
+                            Icons.Default.History,
+                            contentDescription = "Riwayat"
+                        )
+                    },
                     label = { Text("Riwayat") }
                 )
             }
         },
         floatingActionButton = {
             if (selectedTab == 0) {
-                FloatingActionButton(onClick = { showAddMakananDialog = true }) {
-                    Icon(Icons.Default.Add, contentDescription = "Tambah Makanan")
+                FloatingActionButton(
+                    onClick = { showAddMakananDialog = true }
+                ) {
+                    Icon(
+                        Icons.Default.Add,
+                        contentDescription = "Tambah Makanan"
+                    )
                 }
             }
         }
@@ -253,6 +307,7 @@ fun NutriTrackApp() {
                 MakananTabContent(
                     items = makananList,
                     onCatat = { makananUntukDicatat = it },
+                    onEdit = { makananUntukDiedit = it },
                     onHapus = { item ->
                         scope.launch {
                             repo.hapusMakanan(item.id)
@@ -260,7 +315,9 @@ fun NutriTrackApp() {
                                     showToast("${item.namaMakanan} dihapus")
                                     muatSemuaData()
                                 }
-                                .onFailure { errorMessage = it.localizedMessage }
+                                .onFailure {
+                                    errorMessage = it.localizedMessage
+                                }
                         }
                     }
                 )
@@ -278,7 +335,9 @@ fun NutriTrackApp() {
                                     showToast("Riwayat dihapus")
                                     muatSemuaData()
                                 }
-                                .onFailure { errorMessage = it.localizedMessage }
+                                .onFailure {
+                                    errorMessage = it.localizedMessage
+                                }
                         }
                     }
                 )
@@ -297,7 +356,32 @@ fun NutriTrackApp() {
                             showToast("Makanan ditambahkan")
                             muatSemuaData()
                         }
-                        .onFailure { errorMessage = it.localizedMessage }
+                        .onFailure {
+                            errorMessage = it.localizedMessage
+                        }
+                }
+            }
+        )
+    }
+
+    if (makananUntukDiedit != null) {
+        TambahMakananDialog(
+            makananEdit = makananUntukDiedit,
+            onDismiss = { makananUntukDiedit = null },
+            onSimpan = { request ->
+                val item = makananUntukDiedit!!
+
+                scope.launch {
+                    repo.updateMakanan(item.id, request)
+                        .onSuccess {
+                            makananUntukDiedit = null
+                            showToast("Makanan berhasil diperbarui")
+                            muatSemuaData()
+                        }
+                        .onFailure {
+                            errorMessage = it.localizedMessage
+                                ?: "Gagal memperbarui makanan"
+                        }
                 }
             }
         )
@@ -321,7 +405,9 @@ fun NutriTrackApp() {
                         makananUntukDicatat = null
                         showToast("Berhasil dicatat ke riwayat")
                         muatSemuaData()
-                    }.onFailure { errorMessage = it.localizedMessage }
+                    }.onFailure {
+                        errorMessage = it.localizedMessage
+                    }
                 }
             }
         )
